@@ -1,0 +1,452 @@
+@use "../variables" as *;
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(900px 520px at 88% -12%, rgba($color-accent, 0.24), transparent 62%),
+    radial-gradient(720px 500px at 4% 8%, rgba($color-secondary, 0.16), transparent 55%),
+    linear-gradient(160deg, #071a30 0%, $color-primary 48%, #0e3059 100%);
+
+  // Subtle blueprint grid
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(#fff, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(#fff, 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(#000, 0.9), transparent 82%);
+    mask-image: linear-gradient(to bottom, rgba(#000, 0.9), transparent 82%);
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(40px, 5vw, 72px);
+    align-items: center;
+    padding-block: clamp(64px, 8vw, 100px) clamp(52px, 6vw, 76px);
+  }
+
+  &__eyebrow {
+    color: #ffc98a;
+  }
+
+  &__title {
+    margin: 20px 0 22px;
+    font-size: clamp(2.35rem, 5vw, 3.9rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: #fff;
+
+    span {
+      color: $color-secondary;
+    }
+  }
+
+  &__description {
+    max-width: 560px;
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: #c7d6e5;
+  }
+
+  &__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  &__checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    margin-top: 30px;
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #d5e1ed;
+
+      svg {
+        width: 19px;
+        height: 19px;
+        padding: 3px;
+        border-radius: 50%;
+        background: rgba($color-accent, 0.18);
+        color: #6fe0cf;
+      }
+    }
+  }
+
+  &__visual {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__stats {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(#fff, 0.12);
+  }
+}
+
+.hero-stat {
+  padding: 26px 24px 34px;
+  border-right: 1px solid rgba(#fff, 0.1);
+
+  &:first-child {
+    padding-left: 0;
+  }
+
+  &:last-child {
+    border-right: 0;
+  }
+
+  strong {
+    display: block;
+    font-family: $font-heading;
+    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+    font-weight: 700;
+    color: #fff;
+  }
+
+  span {
+    font-size: 0.82rem;
+    color: #9db2c7;
+  }
+}
+
+// =========================================================
+// Live order tracking card
+// =========================================================
+
+.tracking {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+
+  &__card {
+    position: relative;
+    z-index: 1;
+    padding: 26px;
+    border-radius: $radius-lg;
+    background: #fff;
+    color: $color-ink;
+    box-shadow: $shadow-lg;
+  }
+
+  &__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: $color-muted;
+  }
+
+  &__id {
+    font-family: $font-heading;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: $color-primary;
+  }
+
+  &__meta {
+    display: flex;
+    gap: 28px;
+    padding: 18px 0;
+    border-bottom: 1px solid $color-border;
+
+    div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    span {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: $color-muted;
+    }
+
+    strong {
+      margin-top: 3px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: $color-ink;
+    }
+  }
+
+  &__timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px 0 18px;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid $color-border;
+  }
+
+  &__progress {
+    flex: 1;
+    height: 6px;
+    overflow: hidden;
+    border-radius: $radius-pill;
+    background: $color-surface-2;
+
+    span {
+      display: block;
+      width: 72%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, $color-secondary, $color-accent);
+    }
+  }
+
+  &__progress-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: $color-muted;
+    white-space: nowrap;
+  }
+
+  &__chip {
+    position: absolute;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: $radius-pill;
+    background: #fff;
+    box-shadow: $shadow-md;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: $color-primary;
+    white-space: nowrap;
+
+    svg {
+      color: $color-success;
+    }
+
+    &--top {
+      top: -20px;
+      right: -8px;
+      animation: hero-float 6s ease-in-out infinite;
+    }
+
+    &--bottom {
+      bottom: -22px;
+      left: -16px;
+      animation: hero-float 7s ease-in-out infinite reverse;
+
+      svg {
+        color: $color-secondary;
+      }
+    }
+  }
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: $radius-pill;
+  background: rgba($color-accent, 0.12);
+  color: #137f71;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 3px rgba($color-accent, 0.18);
+  }
+}
+
+.tracking-step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+
+  &:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 36px;
+    bottom: -22px;
+    left: 16px;
+    width: 2px;
+    background: $color-border;
+  }
+
+  &--done:not(:last-child)::after {
+    background: rgba($color-success, 0.35);
+  }
+
+  &__dot {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid $color-border;
+    border-radius: 50%;
+    background: $color-surface;
+    color: $color-muted;
+
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  &--done &__dot {
+    border-color: transparent;
+    background: rgba($color-success, 0.12);
+    color: $color-success;
+  }
+
+  &--active &__dot {
+    border-color: $color-primary;
+    background: $color-primary;
+    color: #fff;
+    box-shadow: 0 0 0 5px rgba($color-primary, 0.1);
+  }
+
+  &__title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $color-ink;
+  }
+
+  &--pending &__title {
+    color: $color-muted;
+  }
+
+  &__meta {
+    margin-top: 2px;
+    font-size: 0.76rem;
+    color: $color-muted;
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@media (max-width: $bp-lg) {
+  .hero {
+    &__inner {
+      grid-template-columns: 1fr;
+    }
+
+    &__visual {
+      justify-content: center;
+      margin-top: 18px;
+    }
+  }
+}
+
+@media (max-width: $bp-md) {
+  .hero {
+    &__stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .hero-stat {
+    padding: 20px 18px;
+
+    &:first-child,
+    &:nth-child(2) {
+      border-bottom: 1px solid rgba(#fff, 0.1);
+    }
+
+    &:nth-child(2) {
+      border-right: 0;
+    }
+
+    &:nth-child(3) {
+      padding-left: 0;
+    }
+  }
+}
+
+@media (max-width: $bp-sm) {
+  .hero {
+    &__title {
+      font-size: clamp(2.1rem, 10vw, 2.7rem);
+    }
+
+    &__buttons {
+      gap: 12px;
+    }
+
+    &__checks {
+      gap: 10px 16px;
+    }
+  }
+
+  .tracking {
+    &__card {
+      padding: 22px 20px;
+    }
+
+    &__chip--bottom {
+      display: none;
+    }
+
+    &__chip--top {
+      top: -16px;
+      right: 0;
+    }
+
+    &__meta {
+      gap: 20px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tracking__chip {
+    animation: none;
+  }
+}

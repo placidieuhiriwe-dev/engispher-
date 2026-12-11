@@ -1,0 +1,52 @@
+// =========================================================
+// Design tokens
+// Change these values to re-theme the whole site.
+// =========================================================
+
+// Brand colours
+$color-primary: #0b2545;
+$color-primary-700: #10345c;
+$color-primary-500: #1d4d7c;
+$color-secondary: #f28c28;
+$color-secondary-dark: #d9760f;
+$color-accent: #22a99a;
+
+// Neutrals
+$color-ink: #0d1b2a;
+$color-text: #57687a;
+$color-muted: #8593a3;
+$color-bg: #ffffff;
+$color-surface: #f4f7fb;
+$color-surface-2: #eaf1f8;
+$color-border: #e2eaf2;
+$color-success: #2e9e6b;
+
+// Typography
+$font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-heading: "Sora", "Inter", system-ui, sans-serif;
+
+// Layout
+$container-width: 1200px;
+$container-pad: 24px;
+$section-padding: clamp(64px, 8vw, 104px);
+
+// Radius
+$radius-xs: 8px;
+$radius-sm: 12px;
+$radius-md: 16px;
+$radius-lg: 24px;
+$radius-pill: 999px;
+
+// Elevation
+$shadow-sm: 0 2px 8px rgba(11, 37, 69, 0.06);
+$shadow-md: 0 18px 40px -22px rgba(11, 37, 69, 0.35);
+$shadow-lg: 0 40px 80px -30px rgba(6, 24, 45, 0.45);
+
+// Motion
+$transition: 0.25s ease;
+
+// Breakpoints
+$bp-sm: 560px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1200px;

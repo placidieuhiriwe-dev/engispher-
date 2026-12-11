@@ -1,0 +1,195 @@
+@use "../variables" as *;
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(#fff, 0.9);
+  border-bottom: 1px solid rgba($color-border, 0.85);
+  backdrop-filter: blur(14px);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 80px;
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    a {
+      position: relative;
+      padding: 10px 14px;
+      border-radius: $radius-pill;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: $color-ink;
+      transition: color $transition;
+
+      &::after {
+        content: "";
+        position: absolute;
+        right: 14px;
+        bottom: 4px;
+        left: 14px;
+        height: 2px;
+        border-radius: 2px;
+        background: $color-secondary;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform $transition;
+      }
+
+      &:hover,
+      &.is-active {
+        color: $color-primary;
+
+        &::after {
+          transform: scaleX(1);
+        }
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__role {
+    height: 40px;
+    padding: 0 34px 0 12px;
+    border: 1px solid $color-border;
+    border-radius: $radius-pill;
+    background: #fff;
+    color: $color-primary;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  &__cart {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 8px 0 12px;
+    border-radius: $radius-pill;
+    background: $color-primary;
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    span {
+      display: grid;
+      place-items: center;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: $color-secondary;
+    }
+  }
+
+  &__signin {
+    padding: 10px 12px;
+    font-weight: 600;
+    color: $color-ink;
+    transition: color $transition;
+
+    &:hover {
+      color: $color-secondary-dark;
+    }
+  }
+
+  &__toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    color: $color-primary;
+    transition:
+      background $transition,
+      border-color $transition;
+
+    &:hover {
+      background: $color-surface;
+      border-color: $color-surface-2;
+    }
+  }
+
+  &__panel {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    max-height: calc(100vh - 80px);
+    padding: 8px $container-pad 28px;
+    overflow-y: auto;
+    background: #fff;
+    border-bottom: 1px solid $color-border;
+    box-shadow: $shadow-md;
+  }
+
+  &__mobile-nav {
+    display: flex;
+    flex-direction: column;
+
+    a {
+      padding: 15px 6px;
+      border-bottom: 1px solid $color-surface-2;
+      font-weight: 600;
+      color: $color-ink;
+    }
+  }
+
+  &__mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: $bp-lg) {
+  .navbar {
+    &__nav {
+      display: none;
+    }
+
+    &__toggle {
+      display: inline-flex;
+    }
+  }
+}
+
+@media (max-width: $bp-sm) {
+  .navbar {
+    &__inner {
+      height: 72px;
+      gap: 12px;
+    }
+
+    &__signin {
+      display: none;
+    }
+
+    &__cta {
+      display: none;
+    }
+
+    &__panel {
+      max-height: calc(100vh - 72px);
+    }
+
+    .brand__tag {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,12 @@
+// =========================================================
+// EngiSphere Supply & Link — global stylesheet
+// Imports the shared partials and component styles.
+// =========================================================
+
+@use "base";
+@use "components/navbar";
+@use "components/hero";
+@use "components/services";
+@use "components/products";
+@use "components/footer";
+@use "components/procurement";
